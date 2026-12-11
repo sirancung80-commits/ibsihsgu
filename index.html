@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebaya Atelier AI — Konsultan Desain &amp; Payet Kebaya Modern Elite</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --surface-soft: #f7f2ea;
+      --primary: #5c3a21;
+      --primary-dark: #3e2514;
+      --gold: #b8893a;
+      --gold-light: #e6d3b1;
+      --text: #2a211b;
+      --muted: #6e5d52;
+      --border: #e5dccf;
+      --shadow: 0 10px 30px rgba(62, 37, 20, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2c1a10 0%, #4e301d 100%);
+      color: #fffaf2;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    header .tag {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #e6d8c7;
+      font-size: 1.02rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 2.2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .card .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--gold);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      display: block;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      background: #f1e7d7;
+      border-color: var(--primary);
+    }
+
+    .upload-zone input[type="file"] {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 2.4rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .upload-zone strong {
+      color: var(--primary-dark);
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .upload-zone span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .preview-wrapper {
+      display: none;
+      margin-top: 1.25rem;
+    }
+
+    .canvas-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #1a1410;
+    }
+
+    .canvas-box img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.35s ease;
+    }
+
+    .canvas-box.elite-filter img {
+      filter: contrast(1.07) saturate(1.1) brightness(1.03);
+    }
+
+    .hotspot {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(184, 137, 58, 0.92);
+      border: 2px solid #ffffff;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 5px rgba(184, 137, 58, 0.35);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(184, 137, 58, 0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(184, 137, 58, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(184, 137, 58, 0); }
+    }
+
+    .controls {
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    select {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fffaf2;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: transform 0.15s, box-shadow 0.2s;
+      margin-top: 0.35rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(62, 37, 20, 0.22);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0.55rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .result-content {
+      display: none;
+    }
+
+    .color-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--surface-soft);
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .swatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .badge-elite {
+      display: inline-block;
+      background: #fdf3e1;
+      color: #8f6219;
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .rec-block {
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .rec-block h3 {
+      font-size: 1.03rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .rec-block p, .rec-block li {
+      font-size: 0.93rem;
+      color: #3d3129;
+    }
+
+    .rec-block ul {
+      margin-left: 1.15rem;
+      margin-top: 0.35rem;
+    }
+
+    .rec-block li {
+      margin-bottom: 0.35rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .gallery-ref {
+      margin-top: 2.5rem;
+    }
+
+    .gallery-ref h2 {
+      font-family: Georgia, serif;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .ref-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .ref-item h4 {
+      color: var(--gold);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    .ref-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .ref-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Kebaya Atelier &amp; Couture Guide</div>
+  <h1>Konsultan Desain &amp; Payet Kebaya Modern Elite</h1>
+  <p>Unggah foto bahan atau kebaya Anda. Sistem akan menganalisis karakter warna kain dan memberikan arahan penempatan payet, jenis kristal, serta siluet potongan agar tampil mewah layaknya rancangan butik.</p>
+</header>
+
+<div class="container">
+  <div class="grid-main">
+    <div class="card">
+      <h2>1. Unggah Foto Kebaya / Bahan</h2>
+      <p class="subtitle">Pilih foto brokat, tile, kebaya polos, atau sketsa kebaya yang ingin di-upgrade.</p>
+
+      <label class="upload-zone" id="dropZone" for="fileInput">
+        <span class="upload-icon">&#10024;</span>
+        <strong>Klik untuk pilih foto atau seret ke sini</strong>
+        <span>Mendukung JPG, PNG, WEBP (Otomatis deteksi warna kain)</span>
+        <input type="file" id="fileInput" accept="image/*" />
+      </label>
+
+      <div class="preview-wrapper" id="previewWrapper">
+        <div class="canvas-box" id="canvasBox">
+          <img id="previewImg" alt="Pratinjau Kebaya" />
+          <div class="hotspot" style="top: 22%; left: 50%;" title="Area Kerah &amp; Dada Atas: Fokus kilau utama">1</div>
+          <div class="hotspot" style="top: 48%; left: 50%;" title="Garis Pinggang / Angkin: Efek siluet ramping">2</div>
+          <div class="hotspot" style="top: 52%; left: 22%;" title="Ujung Lengan: Payet keliling elegan">3</div>
+          <div class="hotspot" style="top: 82%; left: 50%;" title="Pinggiran Bawah / Scallop: Pemberat jatuh kain">4</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0.5rem; text-align:center;">
+          Angka <strong>1–4</strong> pada foto menunjukkan titik fokus penempatan payet elite.
+        </p>
+
+        <div class="controls">
+          <div>
+            <label for="siluetSelect">Model Dasar Kebaya Saat Ini</label>
+            <select id="siluetSelect">
+              <option value="kartini">Kebaya Kartini / Klasik Modern</option>
+              <option value="kutubaru">Kebaya Kutubaru (Dengan Bef Tengah)</option>
+              <option value="kurung">Kebaya Tunik / Kurung Modern</option>
+              <option value="cape">Kebaya Tile / Cape / Sabrinas</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="acaraSelect">Target Kesan &amp; Acara</label>
+            <select id="acaraSelect">
+              <option value="lamaran">Lamaran / Tunangan (Soft &amp; Romantis)</option>
+              <option value="resepsi">Resepsi / Akad Nikah (Grand &amp; Mewah)</option>
+              <option value="wisuda">Wisuda / Pesta Formal (Chic &amp; Ringan)</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" id="analyzeBtn">Analisis &amp; Arahkan Desain Elite</button>
+          <button class="btn-secondary" id="resetBtn">Ganti Foto Lain</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Arahan Upgrade Kebaya Elite</h2>
+      <p class="subtitle">Rekomendasi tata letak payet, material kristal, dan finishing butik.</p>
+
+      <div class="empty-state" id="emptyState">
+        <p style="font-size:1.05rem; font-weight:600; color:var(--primary-dark); margin-bottom:0.4rem;">Belum Ada Foto Diunggah</p>
+        <p style="font-size:0.9rem;">Unggah foto kebaya atau kain brokat Anda di panel sebelah kiri untuk melihat racikan payet, warna mutiara, dan potongan yang paling pas.</p>
+      </div>
+
+      <div class="result-content" id="resultContent">
+        <div class="color-strip">
+          <div class="swatch" id="detectedSwatch"></div>
+          <div>
+            <span class="badge-elite" id="toneLabel">Tone Terdeteksi</span>
+            <div style="font-weight:700; font-size:0.98rem;" id="colorTitle">Warna Kain Utama</div>
+            <div style="font-size:0.84rem; color:var(--muted);" id="beadColorRec">Rekomendasi warna payet...</div>
+          </div>
+        </div>
+
+        <div class="rec-block">
+          <h3>&#9312; Pola &amp; Penempatan Payet (Titik 1–4 pada Foto)</h3>
+          <ul id="placementList"></ul>
+        </div>
+
+        <div class="rec-block">
+          <h3>&#9313; Komposisi Material Payet Elite (Anti-Norak)</h3>
+          <p id="materialDesc"></p>
+          <div class="pill-group" id="materialPills"></div>
+        </div>
+
+        <div class="rec-block">
+          <h3>&#9314; Modifikasi Potongan &amp; Finishing Butik</h3>
+          <ul id="tailorList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-ref">
+    <h2>Standar Pakem Kebaya Modern Kelas Elite</h2>
+    <div class="ref-grid">
+      <div class="ref-item">
+        <h4>Aturan Gradasi (Ombre)</h4>
+        <strong>Padat ke Jarang (Scattered)</strong>
+        <p>Kebaya couture tidak menaruh payet penuh merata seperti karpet. Payet dipadatkan di garis leher &amp; pinggang, lalu menyebar jarang mengikuti motif bunga brokat.</p>
+      </div>
+      <div class="ref-item">
+        <h4>Pemilihan Warna Kilau</h4>
+        <strong>Tone-on-Tone + 1 Aksen</strong>
+        <p>Gunakan 70% payet senada warna kain (misal: sage dengan kristal olive), 20% mutiara putih tulang/champagne, dan 10% kristal cangkang (swarovski) bening.</p>
+      </div>
+      <div class="ref-item">
+        <h4>Kunci Kemewahan</h4>
+        <strong>Bustier Satin &amp; Lengan Transparan</strong>
+        <p>Gunakan dalaman (bustier) berbahan satin silk matte agar payet di brokat lebih menonjol, serta biarkan area bahu/lengan atas sedikit transparan (illusion tulle).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Kebaya Atelier AI &bull; Panduan Visual Desain Kebaya Modern &amp; Tata Payet (Siap untuk GitHub Pages)
+</footer>
+
+<canvas id="hiddenCanvas" style="display:none;"></canvas>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const dropZone = document.getElementById('dropZone');
+  const previewWrapper = document.getElementById('previewWrapper');
+  const previewImg = document.getElementById('previewImg');
+  const canvasBox = document.getElementById('canvasBox');
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const emptyState = document.getElementById('emptyState');
+  const resultContent = document.getElementById('resultContent');
+
+  let detectedRGB = { r: 180, g: 155, b: 130 };
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+  });
+
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleImageFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) {
+      handleImageFile(e.target.files[0]);
+    }
+  });
+
+  function handleImageFile(file) {
+    const reader = new FileReader();
+    reader.onload = function (event) {
+      previewImg.src = event.target.result;
+      previewImg.onload = function () {
+        extractDominantColor(previewImg);
+        dropZone.style.display = 'none';
+        previewWrapper.style.display = 'block';
+        generateEliteAdvice();
+      };
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function extractDominantColor(img) {
+    const canvas = document.getElementById('hiddenCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 60;
+    canvas.height = 60;
+    ctx.drawImage(img, 0, 0, 60, 60);
+    const data = ctx.getImageData(15, 15, 30, 30).data;
+    let r = 0, g = 0, b = 0, count = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      r += data[i];
+      g += data[i + 1];
+      b += data[i + 2];
+      count++;
+    }
+    detectedRGB = {
+      r: Math.round(r / count),
+      g: Math.round(g / count),
+      b: Math.round(b / count)
+    };
+  }
+
+  function classifyColor({ r, g, b }) {
+    const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+    if (brightness < 65) {
+      return {
+        name: 'Dark / Bold Tone (Hitam, Navy, Emerald Gelap, Maroon)',
+        tone: 'High-Contrast Luxury',
+        bead: 'Kristal Silver AB, Gunmetal, Mutiara Putih Tulang, dan Cangkang Swarovski Bening agar kilau kontras mewah.'
+      };
+    } else if (brightness > 195) {
+      return {
+        name: 'Light / Ivory Tone (Putih Tulang, Broken White, Champagne, Pastel)',
+        tone: 'Pure Couture Bridal',
+        bead: 'Mutiara Jepang (Pearl) ukuran 2mm–4mm, Payet Pasir Silver-Clear, dan Kristal Champagne lembut.'
+      };
+    } else if (r > g + 25 && r > b + 20) {
+      return {
+        name: 'Warm Terracotta / Rose / Gold Tone',
+        tone: 'Warm Royal Elegance',
+        bead: 'Payet Bambu Tembaga (Copper), Rose Gold, Mutiara Cream, dan Batu Cangkang Amber.'
+      };
+    } else if (g >= r && g > b) {
+      return {
+        name: 'Sage / Olive / Mint Tone',
+        tone: 'Modern Botanical Elite',
+        bead: 'Payet Pasir Hijau Lumut Transparan, Mutiara Ivory, dan Kristal Cangkang Silver-Gold.'
+      };
+    } else {
+      return {
+        name: 'Dusty Blue / Mauve / Neutral Tone',
+        tone: 'Soft Aristocrat Chic',
+        bead: 'Payet Jepang Silver-Ice, Mutiara Abu-abu Muda, dan Batu Cangkang Bening (Crystal Clear).'
+      };
+    }
+  }
+
+  function generateEliteAdvice() {
+    canvasBox.classList.add('elite-filter');
+    emptyState.style.display = 'none';
+    resultContent.style.display = 'block';
+
+    const siluet = document.getElementById('siluetSelect').value;
+    const acara = document.getElementById('acaraSelect').value;
+    const colorInfo = classifyColor(detectedRGB);
+
+    document.getElementById('detectedSwatch').style.backgroundColor =
+      `rgb(${detectedRGB.r}, ${detectedRGB.g}, ${detectedRGB.b})`;
+    document.getElementById('toneLabel').textContent = colorInfo.tone;
+    document.getElementById('colorTitle').textContent = colorInfo.name;
+    document.getElementById('beadColorRec').textContent = colorInfo.bead;
+
+    const siluetGuides = {
+      kartini: {
+        titik1: '<strong>Titik 1 (Kerah V / Lipatan Kartini):</strong> Pasang deretan payet batang & batu cangkang rapat tepat di tepi lipatan kerah V dari bahu hingga ke ulu hati untuk efek leher jenjang.',
+        titik2: '<strong>Titik 2 (Pinggang):</strong> Bentuk pola sulur payet melengkung dari sisi samping menuju tengah pinggang (efek korset ramping).',
+        tailor: [
+          'Pastikan kancing kait tersembunyi (hak tanam) rapat agar belahan depan tidak menganga.',
+          'Buat bagian bawah depan kebaya membentuk sudut lancip asimetris atau pinggiran bunga (scallop) yang dipotong rapi menggunakan solder.'
+        ]
+      },
+      kutubaru: {
+        titik1: '<strong>Titik 1 (Bef / Kain Tengah Kutubaru):</strong> Penuhi area bef dengan taburan mutiara dan kristal rapat secara vertikal, lalu buat tepian bingkai bef lebih tipis.',
+        titik2: '<strong>Titik 2 (Garis Pinggang &amp; Angkin):</strong> Tambahkan aksen selendang tile polos bahu atau angkin jumputan dengan taburan payet di pinggirannya.',
+        tailor: [
+          'Kerah kutubaru dibuat sedikit melebar menampakkan tulang selangka agar terlihat modern dan tidak kaku.',
+          'Gunakan bustier satin dengan tulang (boning) di dalam agar bentuk dada dan pinggang tegak sempurna.'
+        ]
+      },
+      kurung: {
+        titik1: '<strong>Titik 1 (Kerah Bulat / Leher Sanghai):</strong> Fokuskan payet berat menyerupai kalung (necklace beading) melingkar di sekitar garis leher dan dada atas.',
+        titik2: '<strong>Titik 2 (Pinggang &amp; Belahan Depan):</strong> Beri garis vertikal payet tipis di tengah badan atau pinggang empire-waist untuk memberi ilusi tubuh lebih tinggi.',
+        tailor: [
+          'Potongan tunik dibuat jatuh lurus (A-line ringan) hingga pertengahan paha atau lutut dengan belahan samping setinggi 15 cm.',
+          'Padukan dengan rok songket atau batik lilit berpotongan lurus (span) agar siluet tetap ramping.'
+        ]
+      },
+      cape: {
+        titik1: '<strong>Titik 1 (Garis Bahu &amp; Dada):</strong> Tempelkan aplikasi motif bunga 3D (organza/lace) yang ditindih payet mutiara di bagian bahu hingga dada atas.',
+        titik2: '<strong>Titik 2 (Pinggang &amp; Layer Tile):</strong> Biarkan layer tile jatuh lembut, cukup beri taburan payet rintik hujan (scattered pearls) yang makin jarang ke bawah.',
+        tailor: [
+          'Gunakan bahan tile polos halus (illusion tulle) pada bagian lengan atas dan punggung sehingga payet terlihat seperti melayang di kulit.',
+          'Hindari furing terlalu tebal di lengan agar kesan ringan dan mewah tetap terjaga.'
+        ]
+      }
+    };
+
+    const acaraGuides = {
+      lamaran: {
+        desc: 'Untuk kesan <strong>Lamaran Elite</strong>, hindari payet metalik terlalu tajam. Gunakan dominasi mutiara berbagai ukuran dipadu payet pasir transparan agar terlihat lembut di kamera.',
+        pills: ['Mutiara Jepang 2mm &amp; 4mm', 'Payet Pasir (Seed Beads) Senada', 'Kristal Cangkang Kecil', 'Bunga Organza 3D Halus']
+      },
+      resepsi: {
+        desc: 'Untuk <strong>Resepsi / Akad Nikah</strong>, tingkatkan pantulan cahaya dengan kombinasi batu cangkang (swarovski) dan payet bambu patah agar berkilau mewah di bawah lampu panggung.',
+        pills: ['Batu Cangkang Diamond Cut', 'Payet Bambu Patah (Bugle)', 'Mutiara Swarovski', 'Payet Piringan Kecil (Sequin Matte)']
+      },
+      wisuda: {
+        desc: 'Untuk <strong>Wisuda / Pesta Formal</strong>, fokuskan payet hanya pada garis tepi (border) kerah, ujung lengan, dan pinggiran bawah kebaya agar tetap ringan dipakai seharian.',
+        pills: ['Payet Bambu Rapat di Tepian', 'Mutiara Beras (Rice Pearl)', 'Kristal Tetes (Teardrop) di Ujung Kerah']
+      }
+    };
+
+    const sData = siluetGuides[siluet];
+    const aData = acaraGuides[acara];
+
+    document.getElementById('placementList').innerHTML = `
+      <li>${sData.titik1}</li>
+      <li>${sData.titik2}</li>
+      <li><strong>Titik 3 (Ujung Lengan):</strong> Pasang list payet selebar 3–5 cm mengelilingi pergelangan tangan agar terlihat manis saat difoto.</li>
+      <li><strong>Titik 4 (Pinggiran Bawah / Scallop):</strong> Ikuti lekuk motif renda paling bawah dengan payet bambu &amp; mutiara; selain cantik, ini berfungsi sebagai pemberat agar kebaya jatuh rapi.</li>
+    `;
+
+    document.getElementById('materialDesc').innerHTML = aData.desc;
+    document.getElementById('materialPills').innerHTML = aData.pills
+      .map(p => `<span class="pill">${p}</span>`)
+      .join('');
+
+    document.getElementById('tailorList').innerHTML = `
+      ${sData.tailor.map(t => `<li>${t}</li>`).join('')}
+      <li><strong>Dalaman (Bustier):</strong> Pilih satin silk dove/matte (bukan satin mengilap murah) dengan warna senada kulit atau senada brokat agar detail payet menjadi bintang utama.</li>
+    `;
+  }
+
+  analyzeBtn.addEventListener('click', generateEliteAdvice);
+
+  resetBtn.addEventListener('click', () => {
+    fileInput.value = '';
+    previewWrapper.style.display = 'none';
+    dropZone.style.display = 'block';
+    resultContent.style.display = 'none';
+    emptyState.style.display = 'block';
+    canvasBox.classList.remove('elite-filter');
+  });
+</script>
+
+</body>
+</html>
