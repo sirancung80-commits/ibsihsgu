@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Upgrade Samsung Galaxy A20 (SM-A205F): Brokkr Flash vs Eros, TWRP &amp; Custom ROM Android 17</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1c253b;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --accent: #10b981;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: #f59e0b;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: #ef4444;
+      --info-bg: rgba(59, 130, 246, 0.12);
+      --info-border: #3b82f6;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #26324d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #172554 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3.2rem 1.5rem;
+      text-align: center;
+    }
+
+    .chip {
+      display: inline-block;
+      background: var(--primary-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.7rem, 3.8vw, 2.55rem);
+      max-width: 880px;
+      margin: 0 auto 0.85rem;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    header p {
+      max-width: 740px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .specs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .spec-pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .spec-pill strong {
+      color: #60a5fa;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    nav ul {
+      max-width: 980px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #60a5fa;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2.2rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .progress-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface-2);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      color: #ffffff;
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      color: #93c5fd;
+      margin: 1.2rem 0 0.45rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1.1rem 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+      color: #cbd5e1;
+    }
+
+    li strong {
+      color: #ffffff;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.1rem 0;
+      font-size: 0.93rem;
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      color: #dbeafe;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: #fde68a;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger-border);
+      color: #fecaca;
+    }
+
+    .tool-tabs {
+      display: flex;
+      gap: 0.65rem;
+      margin: 1rem 0 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tool-tab.active {
+      background: var(--primary);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .tool-panel {
+      display: none;
+    }
+
+    .tool-panel.active {
+      display: block;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-left: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .checklist li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.3rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .code-box {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.88rem;
+      color: #34d399;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .mini-card h4 {
+      color: #60a5fa;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .badge-rec {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-left: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: #93c5fd;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="chip">Samsung Galaxy A20 Modding Guide</div>
+  <h1>Upgrade Samsung A20 ke Android 17: Brokkr Flash vs Eros, TWRP &amp; Custom ROM</h1>
+  <p>Panduan lengkap memilih alat flashing modern (<strong>Brokkr Flash</strong> atau <strong>Eros Mobile Tool</strong>), Unlock Bootloader, memasang TWRP + disable vbmeta, hingga instalasi Custom ROM Android 17 pada Samsung Galaxy A20.</p>
+  <div class="specs-bar">
+    <div class="spec-pill">Model: <strong>SM-A205F / SM-A205G</strong></div>
+    <div class="spec-pill">Chipset: <strong>Exynos 7884 (Codename: a20)</strong></div>
+    <div class="spec-pill">Flashing Tool: <strong>Brokkr Flash v2.5+ (Direkomendasikan) / Eros</strong></div>
+    <div class="spec-pill">Target OS: <strong>Android 17 (AOSP / LineageOS 24 / GSI)</strong></div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#tool-compare">0. Brokkr vs Eros</a></li>
+    <li><a href="#persiapan">1. Persiapan Bahan</a></li>
+    <li><a href="#ubl">2. Unlock Bootloader</a></li>
+    <li><a href="#twrp">3. Pasang TWRP (Brokkr/Eros)</a></li>
+    <li><a href="#rom17">4. Flash ROM Android 17</a></li>
+    <li><a href="#troubleshoot">5. Solusi Bootloop</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- Progress Tracker Interaktif -->
+  <div class="progress-box">
+    <div>
+      <strong style="font-size:0.95rem; color:#fff;">Progres Pengerjaan Anda:</strong>
+      <span id="progressText" style="font-size:0.9rem; color:#60a5fa; margin-left:0.4rem;">0% Selesai</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Bagian 0: Perbandingan Brokkr vs Eros -->
+  <section id="tool-compare">
+    <div class="step-header">
+      <div class="step-num">0</div>
+      <h2>Pilih Brokkr Flash atau Eros Mobile Tool?</h2>
+    </div>
+    <p>Kedua tool tersebut sama-sama berfungsi sebagai pengganti Odin untuk mem-flash file <code>.tar</code> (TWRP, <code>vbmeta</code>, maupun firmware resmi Samsung) ke Galaxy A20 dalam <em>Download Mode</em>. Namun, keduanya memiliki perbedaan besar pada dukungan dan cara pakainya:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Aspek</th>
+          <th>Brokkr Flash (Gabriel2392) <span class="badge-rec">Paling Direkomendasikan</span></th>
+          <th>Eros Mobile Tool</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Status &amp; Update</strong></td>
+          <td>Aktif dikembangkan &amp; open-source (GPL-3.0, rilis terbaru v2.5.0 akhir 2026).</td>
+          <td>Tool komunitas lama (banyak dipakai sekitar 2021–2023 di grup Exynos/Physwizz).</td>
+        </tr>
+        <tr>
+          <td><strong>Platform / OS</strong></td>
+          <td><strong>Windows, Linux, macOS, dan Android (via USB OTG)</strong>.</td>
+          <td>Utamanya Windows / Android lama.</td>
+        </tr>
+        <tr>
+          <td><strong>Kelebihan Utama</strong></td>
+          <td>Pengganti langsung Odin3/Odin4 dengan slot standar (<code>BL, AP, CP, CSC, USERDATA</code>), verifikasi checksum otomatis, dan mendukung HP ke-HP via OTG.</td>
+          <td>Ringan dan sederhana untuk flashing TWRP <code>.tar</code> lama pada seri Galaxy A10/A20/A30.</td>
+        </tr>
+        <tr>
+          <td><strong>Kesimpulan Pilihan</strong></td>
+          <td colspan="2"><strong>Gunakan Brokkr Flash</strong> jika Anda memakai PC (Windows/Linux/Mac) atau HP Android lain via kabel OTG karena jauh lebih baru, stabil, dan aman dari error partisi. <strong>Gunakan Eros</strong> hanya jika Anda memang sudah memiliki file <code>.exe</code>/APK Eros dan terbiasa memakainya.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Bagian 1: Persiapan -->
+  <section id="persiapan">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <h2>Persiapan Bahan &amp; Backup Data</h2>
+    </div>
+    <p>Samsung Galaxy A20 mentok resmi di Android 11 (One UI 3.1). Untuk upgrade ke <strong>Android 17</strong>, diperlukan Custom ROM berbasis AOSP/LineageOS 24 atau Android 17 GSI <code>arm64</code> yang dikompilasi untuk Exynos 7884.</p>
+
+    <div class="alert alert-danger">
+      <strong>Peringatan Penting:</strong> Proses Unlock Bootloader otomatis melakukan <em>Factory Reset</em> (menghapus semua data internal) dan memicu Knox Warranty Void (0x1). Cadangkan seluruh data penting terlebih dahulu.
+    </div>
+
+    <h3>Checklist Bahan Wajib (Centang jika sudah siap):</h3>
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" class="task-check" />
+        <div><strong>PC (Windows/Linux/macOS) atau HP Kedua + Kabel OTG:</strong> Pastikan baterai Galaxy A20 minimal 70%.</div>
+      </li>
+      <li>
+        <input type="checkbox" class="task-check" />
+        <div><strong>Brokkr Flash (v2.5.0+) atau Eros Mobile Tool + Samsung USB Driver:</strong> Jika memakai Windows, pastikan Samsung USB Driver (VCOM) sudah terpasang agar perangkat terbaca di Download Mode.</div>
+      </li>
+      <li>
+        <input type="checkbox" class="task-check" />
+        <div><strong>File TWRP Khusus Galaxy A20 (<code>twrp-a20.tar</code>) &amp; <code>vbmeta_disabled.tar</code>:</strong> Wajib TWRP versi terbaru yang mendukung partisi Android 15–17 (dari XDA / GitHub maintainer <code>a20</code>).</div>
+      </li>
+      <li>
+        <input type="checkbox" class="task-check" />
+        <div><strong>File Custom ROM Android 17 (<code>.zip</code> atau <code>.img</code> GSI):</strong> Build khusus codename <code>a20</code> (LineageOS 24, crDroid, Evolution X, atau Android 17 GSI <code>arm64_bvN</code>).</div>
+      </li>
+      <li>
+        <input type="checkbox" class="task-check" />
+        <div><strong>GApps Android 17 (Jika ROM Vanilla) &amp; MicroSD:</strong> Simpan file ROM <code>.zip</code> dan GApps ke kartu MicroSD agar tidak ikut terhapus saat <em>Format Data</em>.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Bagian 2: Unlock Bootloader -->
+  <section id="ubl">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <h2>Unlock Bootloader (UBL) Samsung A20</h2>
+    </div>
+    <ol>
+      <li>Buka <strong>Pengaturan &gt; Tentang Ponsel &gt; Informasi Perangkat Lunak</strong>, ketuk <strong>Nomor Versi (Build Number)</strong> 7 kali hingga <em>Mode Pengembang</em> aktif.</li>
+      <li>Masuk ke <strong>Pilihan Pengembang (Developer Options)</strong>, lalu aktifkan <strong>Buka Kunci OEM (OEM Unlocking)</strong> dan <strong>Debugging USB</strong>.</li>
+      <li>Matikan Galaxy A20 sepenuhnya.</li>
+      <li>Tekan dan tahan tombol <strong>Volume Atas + Volume Bawah</strong> bersamaan, lalu colokkan kabel USB ke PC/HP host hingga muncul layar peringatan biru/hijau.</li>
+      <li><strong>Tahan tombol Volume Atas selama beberapa detik</strong> untuk masuk ke layar konfirmasi <em>Device Unlock Mode</em>, lalu tekan <strong>Volume Atas</strong> sekali lagi untuk menyetujui Unlock Bootloader.</li>
+      <li>HP akan mereset data dan restart. Setelah masuk ke tampilan awal, lewati pengaturan dan sambungkan Wi-Fi sebentar agar status <em>KG State</em> menjadi <em>Checking/Normal</em> (bukan <em>Prenormal</em>).</li>
+    </ol>
+  </section>
+
+  <!-- Bagian 3: Pasang TWRP dengan tab Brokkr / Eros -->
+  <section id="twrp">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <h2>Install TWRP &amp; Disable VBMeta (Pilih Tool Anda)</h2>
+    </div>
+    <p>Pilih tab alat flashing yang Anda gunakan di bawah ini untuk melihat langkah pemasangannya:</p>
+
+    <div class="tool-tabs">
+      <button type="button" class="tool-tab active" data-target="panel-brokkr">Cara Pakai Brokkr Flash (Direkomendasikan)</button>
+      <button type="button" class="tool-tab" data-target="panel-eros">Cara Pakai Eros Mobile Tool</button>
+    </div>
+
+    <!-- Panel Brokkr -->
+    <div class="tool-panel active" id="panel-brokkr">
+      <ol>
+        <li>Matikan Galaxy A20, lalu masuk ke <strong>Download Mode</strong> (tahan <strong>Volume Atas + Volume Bawah</strong> sambil colok kabel USB, lalu tekan <strong>Volume Atas</strong> sekali).</li>
+        <li>Buka <strong>Brokkr Flash</strong> di PC (di Linux jalankan dengan <code>sudo ./brokkr-flash</code>; di Android OTG berikan izin akses USB saat diminta).</li>
+        <li>Pastikan perangkat Samsung terdeteksi di daftar device Brokkr.</li>
+        <li>Pada slot <strong>AP</strong>, pilih file <code>twrp-a20.tar</code>.</li>
+        <li>Pada slot <strong>USERDATA</strong> (atau slot sesuai paket tar yang Anda unduh), pilih file <code>vbmeta_disabled.tar</code> <em>(lewati jika file TWRP Anda sudah memuat vbmeta di dalamnya)</em>.</li>
+        <li>Masuk ke pengaturan/opsi flashing di Brokkr dan <strong>matikan opsi Auto Reboot</strong> agar sistem bawaan Samsung tidak menimpa ulang TWRP.</li>
+        <li>Klik <strong>Flash / Start</strong>. Brokkr akan memverifikasi checksum (MD5/XXH3) dan mem-flash partisi dalam beberapa detik hingga status sukses.</li>
+      </ol>
+    </div>
+
+    <!-- Panel Eros -->
+    <div class="tool-panel" id="panel-eros">
+      <ol>
+        <li>Matikan Galaxy A20 dan masuk ke <strong>Download Mode</strong> (tahan <strong>Volume Atas + Volume Bawah</strong> sambil colok kabel USB, lalu tekan <strong>Volume Atas</strong> sekali).</li>
+        <li>Buka aplikasi <strong>Eros Mobile Tool</strong> di PC Windows (jalankan sebagai <em>Administrator</em>) dan pastikan port USB Samsung terdeteksi.</li>
+        <li>Masukkan file <code>twrp-a20.tar</code> ke kolom <strong>AP</strong>.</li>
+        <li>Masukkan file <code>vbmeta_disabled.tar</code> ke kolom <strong>USERDATA / CP</strong> (jika terpisah dari file TWRP).</li>
+        <li>Pastikan centang <strong>Auto Reboot dimatikan</strong> di menu opsi Eros.</li>
+        <li>Klik <strong>Flash / Start</strong> dan tunggu proses selesai hingga muncul notifikasi <strong>PASS / Done</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>Langkah Wajib Setelah Flash Sukses (Berlaku untuk Brokkr maupun Eros):</strong><br/>
+      1. Cabut kabel USB, tekan dan tahan <strong>Volume Bawah + Power</strong> (±7 detik) hingga layar mati.<br/>
+      2. Begitu layar gelap, <strong>secepatnya pindah tahan Volume Atas + Power</strong> sampai logo TWRP muncul.<br/>
+      3. Di dalam TWRP, pilih <strong>Wipe &gt; Format Data</strong>, ketik <code>yes</code>, tekan Enter, lalu pilih <strong>Reboot &gt; Recovery</strong> agar enkripsi internal terbuka.
+    </div>
+  </section>
+
+  <!-- Bagian 4: Flash Custom ROM Android 17 -->
+  <section id="rom17">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <h2>Install Custom ROM Android 17 via TWRP</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>Metode A: Custom ROM Khusus A20 (.zip)</h4>
+        <ol style="margin-bottom:0;">
+          <li>Di TWRP, pilih <strong>Wipe &gt; Advanced Wipe</strong>.</li>
+          <li>Centang: <strong>Dalvik / ART Cache, Cache, System, Vendor, Data</strong> (Jangan centang MicroSD). Geser untuk wipe.</li>
+          <li>Kembali ke menu utama &gt; <strong>Install</strong>, pilih file ROM Android 17 (<code>.zip</code>) di MicroSD.</li>
+          <li>Jika ROM berlabel <em>Vanilla</em>, klik <strong>Add more Zips</strong> dan tambahkan paket <strong>GApps Android 17</strong>.</li>
+          <li>Geser <em>Swipe to confirm Flash</em>, tunggu selesai, lalu pilih <strong>Reboot System</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="mini-card">
+        <h4>Metode B: Android 17 GSI (.img)</h4>
+        <ol style="margin-bottom:0;">
+          <li>Pastikan Base Vendor sudah sesuai syarat ROM GSI (umumnya Vendor One UI 3.1 / Android 11).</li>
+          <li>Di TWRP, lakukan <strong>Wipe &gt; Dalvik, Cache, System, Data</strong>.</li>
+          <li>Pilih <strong>Install &gt; Install Image</strong> (pojok kanan bawah), pilih file <code>system-android17.img</code>, lalu pilih partisi <strong>System Image</strong>.</li>
+          <li>Jika muncul error ukuran partisi, masuk ke <strong>Wipe &gt; Advanced Wipe &gt; centang System &gt; Repair or Change File System &gt; Resize File System</strong>.</li>
+          <li>Pilih <strong>Reboot System</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian 5: Troubleshooting -->
+  <section id="troubleshoot">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <h2>Solusi Kendala &amp; Optimasi RAM 3GB Galaxy A20</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Kendala</th>
+          <th>Penyebab</th>
+          <th>Solusi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Stuck di Logo / Bootloop</strong></td>
+          <td>Lupa <em>Format Data</em> atau <code>vbmeta</code> belum di-disable.</td>
+          <td>Masuk TWRP &gt; <strong>Wipe &gt; Format Data</strong> (ketik <code>yes</code>) &gt; Reboot System. Booting pertama Android 17 memakan waktu 5–10 menit.</td>
+        </tr>
+        <tr>
+          <td><strong>Tulisan Merah "Only official released binaries..."</strong></td>
+          <td><em>KG State</em> terkunci (Prenormal) setelah UBL.</td>
+          <td>Flash ulang Firmware Resmi Samsung A20 (BL, AP, CP, CSC) via <strong>Brokkr Flash</strong>, nyalakan HP, sambungkan Wi-Fi 5 menit, lalu ulangi pemasangan TWRP.</td>
+        </tr>
+        <tr>
+          <td><strong>Android 17 Terasa Berat di RAM 3GB</strong></td>
+          <td>Keterbatasan RAM 3GB &amp; GPU Mali-G71 (Exynos 7884).</td>
+          <td>Masuk <em>Opsi Pengembang</em>, ubah skala animasi ke <strong>0.5x</strong>, dan gunakan Custom ROM ringan (LineageOS / AOSP Vanilla).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="code-box">
+      # Verifikasi versi Android 17 via ADB setelah HP berhasil booting:<br/>
+      adb devices<br/>
+      adb shell getprop ro.build.version.release
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Disusun sebagai panduan edukasi modifikasi Android (<code>index.html</code> siap untuk GitHub Pages).</p>
+  <p style="margin-top:0.35rem; font-size:0.82rem;">Catatan: Lakukan pencadangan penuh sebelum memodifikasi partisi sistem. Segala risiko modifikasi perangkat ditanggung oleh pengguna.</p>
+</footer>
+
+<script>
+  // Progress Checklist
+  const checkboxes = document.querySelectorAll('.task-check');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const checked = document.querySelectorAll('.task-check:checked').length;
+    const pct = Math.round((checked / total) * 100);
+    progressText.textContent = `${pct}% Selesai (${checked}/${total} bahan siap)`;
+    progressFill.style.width = `${pct}%`;
+  }
+
+  checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+  // Tab Switcher Brokkr vs Eros
+  const tabs = document.querySelectorAll('.tool-tab');
+  const panels = document.querySelectorAll('.tool-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
