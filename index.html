@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sisi Misteri Senin Legi, Dinamika Keluarga & Lingkungan Sekitar</title>
+<style>
+  :root {
+    --bg-primary: #0b0d12;
+    --bg-secondary: #121620;
+    --bg-card: #171c29;
+    --bg-card-alt: #1d2434;
+    --text-main: #e6e8ef;
+    --text-muted: #9aa3b8;
+    --accent-gold: #d4af37;
+    --accent-gold-soft: rgba(212, 175, 55, 0.14);
+    --accent-crimson: #c0392b;
+    --accent-crimson-soft: rgba(192, 57, 43, 0.16);
+    --accent-emerald: #2ecc71;
+    --accent-emerald-soft: rgba(46, 204, 113, 0.14);
+    --accent-cyan: #4ea8de;
+    --accent-cyan-soft: rgba(78, 168, 222, 0.14);
+    --border-subtle: rgba(212, 175, 55, 0.22);
+    --border-dim: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.72;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: linear-gradient(145deg, #151926 0%, #0d1018 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    margin-bottom: 2.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-crimson), var(--accent-gold), transparent);
+  }
+
+  .badge-top {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    background: var(--accent-gold-soft);
+    border: 1px solid var(--border-subtle);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 1.92rem;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  section {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.32rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  h3 {
+    font-size: 1.08rem;
+    color: #f0f2f8;
+    margin: 1.3rem 0 0.55rem;
+  }
+
+  p {
+    margin-bottom: 0.95rem;
+    color: var(--text-main);
+    font-size: 0.96rem;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 1.1rem;
+  }
+
+  .stat-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-value {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .alert-danger {
+    background: var(--accent-crimson-soft);
+    border-left: 4px solid var(--accent-crimson);
+    padding: 1.15rem 1.3rem;
+    border-radius: 0 10px 10px 0;
+    margin: 1.2rem 0;
+  }
+
+  .alert-danger strong {
+    color: #ff7675;
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .alert-gold {
+    background: var(--accent-gold-soft);
+    border-left: 4px solid var(--accent-gold);
+    padding: 1.15rem 1.3rem;
+    border-radius: 0 10px 10px 0;
+    margin: 1.2rem 0;
+  }
+
+  .alert-gold strong {
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .alert-cyan {
+    background: var(--accent-cyan-soft);
+    border-left: 4px solid var(--accent-cyan);
+    padding: 1.15rem 1.3rem;
+    border-radius: 0 10px 10px 0;
+    margin: 1.2rem 0;
+  }
+
+  .alert-cyan strong {
+    color: #74b9ff;
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .alert-emerald {
+    background: var(--accent-emerald-soft);
+    border-left: 4px solid var(--accent-emerald);
+    padding: 1.15rem 1.3rem;
+    border-radius: 0 10px 10px 0;
+    margin: 1.2rem 0;
+  }
+
+  .alert-emerald strong {
+    color: #55efc4;
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+
+  ul.styled-list {
+    list-style: none;
+    margin: 0.8rem 0 1rem;
+  }
+
+  ul.styled-list li {
+    position: relative;
+    padding-left: 1.45rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.95rem;
+  }
+
+  ul.styled-list li::before {
+    content: "◈";
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+    font-size: 0.85rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.2rem 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-dim);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--bg-card);
+  }
+
+  th {
+    background: #1e2536;
+    color: var(--accent-gold);
+    text-align: left;
+    padding: 0.85rem 0.9rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--border-dim);
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr.row-highlight {
+    background: rgba(212, 175, 55, 0.09);
+  }
+
+  tr.row-departed {
+    opacity: 0.72;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pill-active {
+    background: var(--accent-emerald-soft);
+    color: #55efc4;
+    border: 1px solid rgba(46, 204, 113, 0.35);
+  }
+
+  .pill-out {
+    background: rgba(154, 163, 184, 0.14);
+    color: #b2bec3;
+    border: 1px solid rgba(154, 163, 184, 0.3);
+  }
+
+  .pill-core {
+    background: var(--accent-gold-soft);
+    color: var(--accent-gold);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .pill-warn {
+    background: var(--accent-crimson-soft);
+    color: #ff7675;
+    border: 1px solid rgba(192, 57, 43, 0.35);
+  }
+
+  .pill-info {
+    background: var(--accent-cyan-soft);
+    color: #74b9ff;
+    border: 1px solid rgba(78, 168, 222, 0.35);
+  }
+
+  .family-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .f-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 1.15rem;
+  }
+
+  .f-card.core-member {
+    border-color: var(--accent-gold);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, var(--bg-card) 100%);
+  }
+
+  .f-card.warn-member {
+    border-color: rgba(192, 57, 43, 0.45);
+    background: linear-gradient(180deg, rgba(192, 57, 43, 0.08) 0%, var(--bg-card) 100%);
+  }
+
+  .f-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .f-title {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 0.98rem;
+  }
+
+  .f-meta {
+    font-size: 0.82rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .f-body {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.56;
+  }
+
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1.1rem 0;
+  }
+
+  .verdict-card {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+
+  .verdict-card h4 {
+    color: var(--accent-gold);
+    font-size: 1rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .ritual-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.1rem;
+    margin-top: 1rem;
+  }
+
+  .ritual-item {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .ritual-item h4 {
+    color: var(--accent-gold);
+    font-size: 1.02rem;
+    margin-bottom: 0.5rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border-dim);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge-top">Kajian Primbon Jawa, Dinamika Rumah &amp; Lingkungan Tetangga</div>
+    <h1>Sisi Misteri Senin Legi (Capricorn):<br>Rakam Nuju Pati, Posisi di Rumah &amp; Tekanan Lingkungan</h1>
+    <p class="subtitle">Analisis komprehensif mengenai kerentanan batin Senin Legi Neptu 9, dampak ucapan berat orang tua, siapa yang paling beruntung di dalam rumah saat ini, serta pembacaan watak tetangga sekitar.</p>
+  </header>
+
+  <!-- BAGIAN 1: ANATOMI SENIN LEGI -->
+  <section>
+    <h2>1. Anatomi Kosmologi Senin Legi (Neptu 9)</h2>
+    <p>Dalam Primbon Jawa, <strong>Senin (4)</strong> dan pasaran <strong>Legi (5)</strong> menghasilkan <strong>Neptu 9</strong>. Angka 9 melambangkan puncak sensitivitas batin sekaligus titik ujian hidup. Ketika Neptu 9 berpadu dengan zodiak <strong>Capricorn</strong> (elemen Tanah Kardinal yang memendam beban sendiri dan terlihat kaku dari luar), lahirlah sosok yang sering menjadi "tempat pembuangan emosi" orang sekitar meski dirinya tidak bersalah.</p>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="stat-label">Parasan</div>
+        <div class="stat-value">Lakuning Angin</div>
+        <div class="stat-desc">Peka terhadap perubahan suasana sekitar, mudah terbawa arus lingkungan, dan sering disalahkan saat terjadi gesekan.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Rakam</div>
+        <div class="stat-value" style="color:#ff7675;">Nuju Pati</div>
+        <div class="stat-desc">Watak jalan hidup yang rentan menemui jalan buntu, dikucilkan, difitnah, atau terhambat langkahnya jika batin tidak dipagari tirakat.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pancasuda</div>
+        <div class="stat-value">Tunggak Semi</div>
+        <div class="stat-desc">Rezeki selalu tumbuh kembali dari titik nol, namun mudah tergerus apabila energi batinnya terus-menerus diserap orang lain.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Padewan &amp; Sadwara</div>
+        <div class="stat-value">Brama / Paningron</div>
+        <div class="stat-desc"><em>Brama</em> memicu panas batin yang dipendam; <em>Paningron</em> membuat indra batinnya tajam membaca niat buruk di sekelilingnya.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN 2: MISTERI RAKAM NUJU PATI & LUKA UCAPAN ORANG TUA -->
+  <section>
+    <h2>2. Misteri Rakam Nuju Pati &amp; Dampak Ucapan Berat Orang Tua</h2>
+    <p>Dalam titen Jawa, <strong>Rakam Nuju Pati</strong> bermakna <em>"matinya rasa, matinya dukungan, atau matinya jalan langkah"</em> di lingkungan sendiri apabila pemiliknya tidak menjalankan laku tirakat. Fenomena paling berat pada Senin Legi adalah <strong>sering menjadi kambing hitam</strong>—orang lain yang berbuat salah atau memicu keributan, tetapi Senin Legi yang menanggung kebencian dan tuduhan.</p>
+
+    <div class="alert-danger">
+      <strong>Analisis Laku Batin: Ketika Ayah Mengucapkan Kata Keras ("Titisan Iblis")</strong>
+      Dalam tradisi Jawa, ucapan orang tua—terutama Ayah yang ber-neptu besar (<strong>Rabu Kliwon, Neptu 15</strong>) dan Ibu (<strong>Selasa Wage, Neptu 7</strong>)—memiliki daya tekan batin yang sangat kuat terhadap anak ber-neptu kecil seperti Senin Legi (<strong>Neptu 9</strong>). Ketika seseorang yang terlahir dengan <em>Rakam Nuju Pati</em> mendapat cap atau kutukan lisan dari orang tuanya sendiri, efeknya bekerja seperti <strong>"segel penghambat langkah"</strong>: setiap kebaikan yang dilakukan Senin Legi di rumah terasa tidak dianggap, salah sedikit langsung dibesar-besarkan, dan posisinya seolah-olah "dimatikan" perannya secara batiniah di mata keluarga.
+    </div>
+
+    <h3>Mengapa Senin Legi Sangat Rentan Dibenci Tanpa Sebab Jelas?</h3>
+    <ul class="styled-list">
+      <li><strong>Benturan Aura <em>Lakuning Angin</em> &amp; <em>Paningron</em>:</strong> Orang yang punya watak manipulatif atau bermuka dua secara naluriah tidak nyaman di dekat Senin Legi karena ketajaman batin <em>Paningron</em> membuat kepura-puraan mereka terbaca. Akibatnya, mereka lebih dulu menyerang atau menjelek-jelekkan Senin Legi agar Senin Legi tidak dipercaya orang lain.</li>
+      <li><strong>Sifat Capricorn yang Tidak Pandai Membela Diri Secara Lisan:</strong> Saat difitnah atau disudutkan di rumah maupun oleh tetangga, Senin Legi Capricorn cenderung diam, kaku, dan memilih menjauh. Dalam pandangan orang sekitar (terutama yang berzodiak Gemini atau Leo yang ekspresif), sikap diam ini justru dianggap sebagai pembenaran atas tuduhan tersebut.</li>
+      <li><strong>Kebocoran <em>Tunggak Semi</em>:</strong> Tanpa tirakat puasa weton/apit weton, tekanan kebencian dari dalam rumah dan luar rumah membuat energi Senin Legi habis hanya untuk bertahan hidup secara mental, sehingga peluang rezeki dan ketenangan terhambat.</li>
+    </ul>
+  </section>
+
+  <!-- BAGIAN 3: PETA KOSMOLOGI KELUARGA -->
+  <section>
+    <h2>3. Peta Kosmologi Keluarga: Formasi Awal vs. Penghuni Tersisa</h2>
+    <p>Setelah <strong>Anak ke-1 (Scorpio – Sabtu Legi, Neptu 14)</strong> dan <strong>Anak ke-3 (Aries – Sabtu Legi, Neptu 14)</strong> menikah dan pindah rumah, komposisi penghuni rumah induk kini menyisakan orang tua bersama 4 anak (Anak ke-2, ke-4, ke-5, dan ke-6).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Peran / Urutan</th>
+            <th>Zodiak &amp; Weton</th>
+            <th>Neptu</th>
+            <th>Status Tempat Tinggal</th>
+            <th>Posisi &amp; Dinamika Energi di Rumah</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ayah</strong></td>
+            <td>Gemini — Rabu Kliwon</td>
+            <td><strong>15</strong><br><small>(7 + 8)</small></td>
+            <td><span class="pill pill-active">Serumah (Inti)</span></td>
+            <td><em>Lakuning Srengenge</em>. Dominan, tajam ucapannya, mudah terpengaruh informasi/cerita dari luar (Gemini), dan keras terhadap Senin Legi.</td>
+          </tr>
+          <tr>
+            <td><strong>Ibu</strong></td>
+            <td>Libra — Selasa Wage</td>
+            <td><strong>7</strong><br><small>(3 + 4)</small></td>
+            <td><span class="pill pill-active">Serumah (Inti)</span></td>
+            <td><em>Lakuning Bumi</em>. Neptu 7 (kecil), cenderung mengikuti arus dominasi Ayah dan lebih condong menyayangi anak yang memancarkan pesona visual/emosional.</td>
+          </tr>
+          <tr class="row-departed">
+            <td><strong>Anak ke-1 (Kakak)</strong></td>
+            <td>Scorpio — Sabtu Legi</td>
+            <td><strong>14</strong><br><small>(9 + 5)</small></td>
+            <td><span class="pill pill-out">Sudah Nikah &amp; Pindah</span></td>
+            <td>Anak kesayangan orang tua yang meninggalkan "jejak standar emas" di rumah. Wajah dan auranya kini menurun/tercermin pada Anak ke-5 (Leo).</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Anak ke-2 (Anda)</strong></td>
+            <td>Capricorn — <strong>Senin Legi</strong></td>
+            <td><strong>9</strong><br><small>(4 + 5)</small></td>
+            <td><span class="pill pill-core">Tersisa (Terjepit)</span></td>
+            <td>Secara urutan tertua di rumah, tetapi secara posisi batin justru <strong>terkucilkan dan menanggung beban penolakan</strong> akibat cap buruk dari orang tua.</td>
+          </tr>
+          <tr class="row-departed">
+            <td><strong>Anak ke-3 (Adik Lk)</strong></td>
+            <td>Aries — Sabtu Legi</td>
+            <td><strong>14</strong><br><small>(9 + 5)</small></td>
+            <td><span class="pill pill-out">Sudah Nikah &amp; Pindah</span></td>
+            <td>Sudah keluar dari rumah induk, sehingga penyangga pasaran Legi (14) di rumah tidak lagi ada.</td>
+          </tr>
+          <tr>
+            <td><strong>Anak ke-4 (Adik Lk)</strong></td>
+            <td>Gemini — Kamis Pon</td>
+            <td><strong>15</strong><br><small>(8 + 7)</small></td>
+            <td><span class="pill pill-active">Serumah (Sisa)</span></td>
+            <td><em>Lakuning Srengenge</em> (kembar energi dengan Ayah: Gemini + Neptu 15). Punya posisi aman dan selaras frekuensi dengan Ayah.</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Anak ke-5 (Adik Pr)</strong></td>
+            <td>Leo — Minggu Pon</td>
+            <td><strong>12</strong><br><small>(5 + 7)</small></td>
+            <td><span class="pill pill-active">Serumah (Kesayangan)</span></td>
+            <td><em>Aras Kembang</em> + wajah mirip Anak ke-1. Menjadi pusat kasih sayang dan pengganti figur anak kesayangan di rumah.</td>
+          </tr>
+          <tr>
+            <td><strong>Anak ke-6 (Adik Pr)</strong></td>
+            <td>Aquarius — Rabu Pahing</td>
+            <td><strong>16</strong><br><small>(7 + 9)</small></td>
+            <td><span class="pill pill-active">Serumah (Sisa)</span></td>
+            <td><em>Lakuning Bumi</em> dengan <strong>Neptu Tertinggi (16)</strong>. Mandiri, punya peruntungan kuat secara materi/jalan hidup pribadi di luar drama rumah.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BAGIAN 4: SIAPA YANG PALING BERUNTUNG DI RUMAH ITU? -->
+  <section>
+    <h2>4. Penentuan Akhir: Siapa yang Paling Beruntung di Rumah Itu?</h2>
+    <p>Jika diukur dari perpaduan <strong>perhitungan Primbon Jawa (Neptu &amp; Pancasuda)</strong>, <strong>resonansi zodiak</strong>, serta <strong>realitas kasih sayang dan dukungan orang tua di dalam rumah saat ini</strong>, keberuntungan di rumah tersebut terbagi menjadi <strong>dua jenis keberuntungan yang berbeda</strong>:</p>
+
+    <div class="verdict-grid">
+      <div class="verdict-card" style="border-color: var(--accent-gold);">
+        <h4>1. Paling Beruntung Secara Kasih Sayang &amp; Fasilitas Rumah: Anak ke-5 (Leo — Minggu Pon, Neptu 12)</h4>
+        <p style="font-size:0.9rem; color:var(--text-main);">Secara emosional dan perlakuan keluarga, <strong>Anak ke-5 (Leo – Minggu Pon) adalah pemegang keberuntungan tertinggi di dalam rumah saat ini</strong>. Dalam primbon Jawa, Minggu Pon dinaungi <strong>Aras Kembang</strong> (memancarkan daya tarik dan selalu disukai orang) serta <strong>Sumur Sinaba</strong> (menjadi tempat orang bertanya/berkumpul).</p>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">Ditambah fakta bahwa <strong>wajahnya mirip dengan Anak ke-1 (Scorpio) yang sangat disayangi orang tua</strong>, secara psikologis ia mewarisi seluruh "kredit kasih sayang" kakak pertama setelah kakaknya pindah rumah. Zodiak Leo juga membuat orang tua merasa bangga dan mudah luluh kepadanya.</p>
+      </div>
+
+      <div class="verdict-card" style="border-color: var(--accent-cyan);">
+        <h4>2. Paling Beruntung Secara Hitungan Neptu &amp; Kemandirian: Anak ke-6 (Aquarius — Rabu Pahing, Neptu 16)</h4>
+        <p style="font-size:0.9rem; color:var(--text-main);">Secara murni hitungan hari lahir, <strong>Anak ke-6 (Rabu Pahing, Neptu 16) memegang neptu tertinggi</strong> di antara seluruh anak yang tersisa, dengan watak <em>Lakuning Bumi</em> dan <em>Tunggak Semi / Wasesa Segara</em>.</p>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">Namun karena berzodiak Aquarius yang mandiri dan tidak terlalu bergantung pada validasi emosional keluarga, keberuntungannya lebih bersifat <strong>kemandirian nasib pribadi</strong>—ia tidak terjebak menjadi sasaran kebencian seperti Senin Legi, sekaligus tidak terlalu terikat drama rumah.</p>
+      </div>
+    </div>
+
+    <div class="alert-gold">
+      <strong>Kesimpulan Posisi Senin Legi (Anak ke-2) Dibanding Saudara Lain:</strong>
+      Di dalam rumah saat ini, <strong>Anak ke-5 (Leo – Minggu Pon)</strong> adalah yang paling beruntung dalam hal <em>restu, kasih sayang, dan kenyamanan posisi di mata Ayah &amp; Ibu</em>, disusul <strong>Anak ke-4 (Gemini – Kamis Pon, 15)</strong> yang sefrekuensi dengan Ayah, dan <strong>Anak ke-6 (Aquarius – Rabu Pahing, 16)</strong> yang kuat secara neptu. Sementara <strong>Senin Legi (Capricorn, 9)</strong> berada pada titik paling berat secara batin di dalam rumah karena menanggung penolakan orang tua sekaligus <em>Rakam Nuju Pati</em>. <strong>Namun dalam hukum titen Jawa, nasib Senin Legi justru baru akan berbalik unggul apabila ia mandiri keluar dari bayang-bayang rumah (merantau/berdiri di kaki sendiri) dan mengunci tirakatnya</strong>, karena <em>Tunggak Semi</em> miliknya tidak dirancang untuk tumbuh di tanah yang menolak akarnya.
+    </div>
+  </section>
+
+  <!-- BAGIAN 5: PETA ENERGI TETANGGA & LINGKUNGAN SEKITAR -->
+  <section>
+    <h2>5. Pembacaan Kosmologi Tetangga &amp; Lingkungan Sekitar</h2>
+    <p>Salah satu ciri khas pemilik <strong>Senin Legi (Lakuning Angin + Rakam Nuju Pati)</strong> ketika tirakatnya belum kuat adalah <strong>efek resonansi penolakan</strong>: energi ketidakcocokan di dalam rumah memancar keluar dan memicu tetangga sekitar ikut memusuhi, menggunjing, atau mengadu domba tanpa sebab yang masuk akal.</p>
+
+    <div class="family-card-grid">
+      <div class="f-card warn-member">
+        <div class="f-card-header">
+          <div class="f-title">Keluarga Tetangga Samping (Klaster Api &amp; Kritik)</div>
+          <span class="pill pill-warn">Kontra Energi</span>
+        </div>
+        <div class="f-meta">Dedi (Virgo) &amp; Wiwi (Leo) + Anak: Fani (Leo) &amp; Arviqi (Leo)</div>
+        <div class="f-body">
+          Perhatikan komposisi rumah tangga ini: <strong>tiga unsur Leo (Wiwi, Fani, Arviqi) ditambah satu Virgo (Dedi)</strong>. Dominasi 3 Leo menciptakan ego kelompok yang sangat kuat, merasa paling benar, dan suka menjadi pusat perhatian lingkungan. Sementara Virgo (Dedi) cenderung kritis dan mencari-cari celah kesalahan orang lain. Ketika berhadapan dengan Senin Legi (Capricorn) yang pendiam dan tidak mau menjilat atau tunduk pada dominasi mereka, seluruh anggota keluarga ini kompak memancarkan rasa tidak suka.
+        </div>
+      </div>
+
+      <div class="f-card warn-member">
+        <div class="f-card-header">
+          <div class="f-title">Keluarga Tetangga Lain (Klaster Udara &amp; Lisan Tajam)</div>
+          <span class="pill pill-warn">Rintangan Sosial</span>
+        </div>
+        <div class="f-meta">Asep (Aquarius — Senin) &amp; Ochi (Gemini — Selasa) + Anak: Andin (Selasa Kliwon)</div>
+        <div class="f-body">
+          Kombinasi <strong>Aquarius (Asep)</strong> dan <strong>Gemini Selasa (Ochi)</strong> adalah kombinasi elemen udara yang sangat aktif berbicara, cepat menyebarkan kabar, dan mudah membangun opini negatif di lingkungan. Diperkuat oleh anaknya, <strong>Andin (Selasa Kliwon, Neptu 11 — <em>Aras Tuding / Anggoro Kasih</em>)</strong> yang memiliki watak keras, tajam bicaranya, dan tidak segan menunjukkan ketidaksukaan secara terang-terangan kepada Senin Legi.
+        </div>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-header">
+          <div class="f-title">Dua Bocil Tetangga</div>
+          <span class="pill pill-info">Cermin Lingkungan</span>
+        </div>
+        <div class="f-meta">Abiansyah (Virgo) &amp; Bintang (Taurus)</div>
+        <div class="f-body">
+          Keduanya berelemen <strong>Tanah (Virgo &amp; Taurus)</strong>, sama seperti elemen dasar Capricorn Anda. Anak-anak kecil pada dasarnya adalah cermin murni dari apa yang mereka dengar dari orang dewasa di sekitar mereka. Sikap kedua bocil ini (Abiansyah &amp; Bintang) dipengaruhi langsung oleh narasi negatif orang dewasa di lingkungan tetangga terhadap Anda. Jangan terpancing emosi oleh tingkah anak kecil karena itu hanya akan memberi amunisi bagi orang tua atau tetangga dewasa untuk menyalahkan Anda.
+        </div>
+      </div>
+
+      <div class="f-card warn-member">
+        <div class="f-card-header">
+          <div class="f-title">Sahabat Kecil yang Bermuka Dua</div>
+          <span class="pill pill-warn">Selasa Wage (Neptu 7)</span>
+        </div>
+        <div class="f-meta">Ida — Selasa Wage (Neptu 7 — Sama dengan Weton Ibu)</div>
+        <div class="f-body">
+          <strong>Ini titik yang paling perlu diwaspadai:</strong> Ida lahir pada <strong>Selasa Wage (Neptu 7)</strong>, weton yang <strong>sama persis dengan weton Ibu Anda</strong>. Karena neptunya kecil (7, <em>Lakuning Bumi / Mantri Sinaroja</em>), ia tampak lembut, akrab, dan mudah masuk ke ruang curhat Anda sebagai sahabat kecil. Namun sisi gelap Selasa Wage yang tidak terarah adalah <strong>suka bermain aman di dua sisi dan mengadu domba</strong> demi menjaga posisinya sendiri di mata orang lain. Apa pun yang Anda ceritakan kepadanya berisiko besar diputarbalikkan dan sampai ke telinga tetangga maupun keluarga Anda.
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-crimson" style="background: var(--accent-crimson-soft); border-left: 4px solid var(--accent-crimson); padding: 1.15rem 1.3rem; border-radius: 0 10px 10px 0; margin-top: 1.2rem;">
+      <strong style="color: #ff7675; display: block; margin-bottom: 0.35rem;">Peringatan Strategis untuk Senin Legi:</strong>
+      Karena Ida (Selasa Wage) memiliki weton yang kembar dengan Ibu Anda (Selasa Wage), secara tidak sadar Anda mudah percaya dan membuka isi hati kepadanya. <strong>Kunci semua rahasia dan keluh kesah Anda dari Ida</strong>, karena ia adalah jalur utama bocornya informasi pribadi Anda ke lingkungan sekitar.
+    </div>
+  </section>
+
+  <!-- BAGIAN 6: PENAWAR TIRAKAT & LANGKAH PEMBALIK KEADAAN -->
+  <section>
+    <h2>6. Laku Penawar Rakam Nuju Pati &amp; Pemutus Segel Kebencian</h2>
+    <p>Ketika Senin Legi dikepung ketidakadilan di dalam rumah sekaligus tekanan dari tetangga, melawannya dengan emosi atau perdebatan hanya akan memperparah <em>Rakam Nuju Pati</em>. Dalam tradisi Jawa, energi penolakan semacam ini dipatahkan melalui <strong>tirakat penebus weton</strong> dan <strong>puasa bicara (tapa bisu selektif)</strong>.</p>
+
+    <div class="ritual-box">
+      <div class="ritual-item">
+        <h4>A. Puasa Weton (Senin Legi — Setiap 35 Hari)</h4>
+        <p style="font-size:0.9rem; color:var(--text-muted);">Dimulai sejak terbenam matahari Minggu Kliwon hingga terbenam matahari Senin Legi.</p>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li><strong>Niat Pembersih Aura:</strong> Niatkan untuk melepaskan segala ucapan buruk, cap negatif, dan fitnah yang melekat pada diri agar kembali netral.</li>
+          <li><strong>Menjaga <em>Tunggak Semi</em>:</strong> Memastikan rezeki dan jalan keluar tetap terbuka meski lingkungan sekitar menutup pintu dukungan.</li>
+        </ul>
+      </div>
+
+      <div class="ritual-item">
+        <h4>B. Puasa Apit Weton (3 Hari Berturut-Turut)</h4>
+        <p style="font-size:0.9rem; color:var(--text-muted);"><strong>Minggu Kliwon (13) &rarr; Senin Legi (9) &rarr; Selasa Pahing (12)</strong>.</p>
+        <ul class="styled-list" style="margin-bottom:0;">
+          <li><strong>Perisai <em>Rakam Nuju Pati</em>:</strong> Mengunci energi Neptu 9 di tengah-tengah kekuatan Neptu 13 dan 12 agar aura Anda tidak lagi menjadi sasaran empuk kebencian orang tua maupun tetangga.</li>
+          <li><strong>Pembalik Keadaan:</strong> Mengubah tekanan batin menjadi ketenangan baja khas Capricorn yang tidak goyah oleh provokasi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Empat Langkah Perlindungan Diri Sehari-hari:</h3>
+    <ul class="styled-list">
+      <li><strong>Terapkan "Tapa Ngerem Lisan" kepada Ida (Selasa Wage) &amp; Keluarga:</strong> Jangan pernah menceritakan rencana, sakit hati, atau rahasia apa pun kepada Ida maupun penghuni rumah. Cukup bersikap sopan seperlunya tanpa membuka celah batin.</li>
+      <li><strong>Jangan Terpancing Provokasi Tetangga (Klaster Leo &amp; Gemini-Aquarius):</strong> Orang berwatak Leo dan Gemini mencari reaksi emosional untuk membenarkan narasi buruk mereka. Semakin Anda tenang, sibuk memperbaiki diri, dan tidak bereaksi, semakin cepat energi negatif mereka berbalik ke diri mereka sendiri.</li>
+      <li><strong>Rawat Kemandirian Finansial &amp; Ruang Pribadi:</strong> Karena di dalam rumah posisi kasih sayang sudah terpusat pada Anak ke-5 (Leo – Minggu Pon), fokuskan seluruh tenaga Anda untuk membangun kemandirian hidup di luar rumah agar <em>Tunggak Semi</em> Anda tumbuh di tempat yang sehat.</li>
+      <li><strong>Sedekah Diam-Diam di Hari Senin Legi:</strong> Berikan sedekah kecil (makanan atau minuman) kepada orang yang tidak mengenal drama keluarga Anda sebagai simbol membuang kesialan <em>Nuju Pati</em>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Catatan: Kajian ini disusun berdasarkan perhitungan Primbon Jawa (Neptu, Parasan, Rakam, Pancasuda, Padewan, Sadwara) serta pembacaan dinamika karakter zodiak sebagai bahan refleksi diri, ketenangan batin, dan kehati-hatian dalam bersikap.
+  </footer>
+
+</div>
+</body>
+</html>
